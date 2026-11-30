@@ -274,8 +274,11 @@ aur_dep() {
     chown -R builder:builder "$dir/$name"
   else
     name=$(curl -fsS --retry 3 --max-time 30 "https://aur.archlinux.org/rpc/v5/search/$dep?by=provides" |
-      jq -r --arg d "$dep" '[.results[] | select(.OutOfDate == null)] |
-        (map(select(.Name == $d)) + map(select(.Name == ($d + "-bin"))) + .)[0].Name // empty')
+      jq -r --arg d "$dep" '
+        def pick: (map(select(.Name == $d)) + map(select(.Name == ($d + "-bin"))) + .)[0].Name;
+        # An out-of-date flag only reports a newer upstream; fall back to a
+        # flagged provider when no unflagged one exists.
+        ([.results[] | select(.OutOfDate == null)] | pick) // (.results | pick) // empty')
     [ -n "$name" ] || return 1
     echo "== AUR dependency $dep -> $name"
     sudo -u builder git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=20 clone -q --depth 1 "https://aur.archlinux.org/$name.git" "$dir/$name" || return 1
