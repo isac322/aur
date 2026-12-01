@@ -1,9 +1,9 @@
 # Maintainer: Byeonghoon Yoo <bhyoo at bhyoo dot com>
 
 pkgname=meridian
-pkgver=1.95.1
+pkgver=1.96.0
 pkgrel=1
-_commit=7936313321b3e26c3a71ab79813a2ace26bc43d0
+_commit=dd29648be0b3be6ebcf2998409b579eb33b820c0
 pkgdesc='Local Anthropic API powered by your Claude Max or Antigravity subscription'
 arch=('x86_64' 'aarch64')
 url='https://github.com/rynfar/meridian'
@@ -19,7 +19,7 @@ source=(
   "${pkgname}-${pkgver}-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz"
   "${pkgname}.service"
 )
-sha256sums=('d8460fbc435989e557e1896671e9bd15f9b842b3750f643eead3af29f249350c'
+sha256sums=('715effbd03bc4fb0991abd63a2770558e78584bc81647dd76865373b776241bd'
             '214cb5117909c4c67be2e6f2a8031856a7bb05814093d0d39486027e11873b75')
 
 build() {
