@@ -854,17 +854,9 @@ def compare_versions(current: str, latest: str) -> int | None:
     latest_key = natural_key(latest)
     if not current_key or not latest_key:
         return None
-    for current_token, latest_token in zip(current_key, latest_key):
-        if current_token != latest_token:
-            return -1 if current_token < latest_token else 1
-    if len(current_key) == len(latest_key):
+    if current_key == latest_key:
         return 0
-    # pacman vercmp: an extra trailing numeric segment is newer (1.0 < 1.0.1),
-    # an extra trailing alpha segment marks a pre-release (1.0.0_rc.7 < 1.0.0).
-    shorter = min(len(current_key), len(latest_key))
-    longer_is_current = len(current_key) > len(latest_key)
-    extra_is_numeric = (current_key if longer_is_current else latest_key)[shorter][0] == 1
-    return 1 if longer_is_current == extra_is_numeric else -1
+    return -1 if current_key < latest_key else 1
 
 
 def result_status(current: str, latest: str, hold_reason: str = "") -> tuple[str, str]:

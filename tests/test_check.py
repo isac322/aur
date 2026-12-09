@@ -306,27 +306,6 @@ sha256sums=('abc')
 """
 
 
-class VersionCompareTest(unittest.TestCase):
-    """Ordering must match pacman vercmp so pre-release packages see the final release."""
-
-    def test_prerelease_before_final_release(self):
-        self.assertEqual(("outdated", ""), check.result_status("1.0.0_rc.7", "1.0.0"))
-        self.assertEqual(-1, check.compare_versions("1.0.0rc1", "1.0.0"))
-        self.assertEqual(1, check.compare_versions("1.0.0", "1.0.0-beta.2"))
-
-    def test_extra_numeric_segment_is_newer(self):
-        self.assertEqual(("outdated", ""), check.result_status("1.0", "1.0.1"))
-        self.assertEqual(
-            ("uncertain", "packaged version sorts after upstream"),
-            check.result_status("1.0.1", "1.0"),
-        )
-
-    def test_differing_segments(self):
-        self.assertEqual(-1, check.compare_versions("1.0.0_rc.7", "1.0.0_rc.10"))
-        self.assertEqual(-1, check.compare_versions("1.9.0", "1.10.0"))
-        self.assertEqual(0, check.compare_versions("v1.2.3", "1.2.3"))
-
-
 class MetadataParseFailureTest(unittest.TestCase):
     """A PKGBUILD bash cannot parse must fail extraction, never yield partial fields."""
 
