@@ -1,7 +1,7 @@
 pkgbase = paseo-cli
 	pkgdesc = Command-line interface for controlling Paseo AI coding agents
 	pkgver = 0.21.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/getpaseo/paseo/tree/main/packages/cli
 	arch = x86_64
 	arch = aarch64

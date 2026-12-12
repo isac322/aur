@@ -4,7 +4,7 @@ pkgname=paseo-cli-bun
 _pkgname=cli
 _npmscope=@getpaseo
 pkgver=0.21.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Command-line interface for controlling Paseo AI coding agents, using Bun runtime'
 arch=('x86_64' 'aarch64')
 url='https://github.com/getpaseo/paseo/tree/main/packages/cli'
@@ -23,7 +23,6 @@ options=('!strip' '!debug')
 package() {
     npm install \
         --omit=dev \
-        --omit=optional \
         --no-audit \
         --no-fund \
         --cache "${srcdir}/npm-cache" \
@@ -34,7 +33,11 @@ package() {
         "${pkgdir}/usr/lib/${pkgname}/package-lock.json"
     grep -rlZ '^#!.*node' "${pkgdir}/usr/lib/${pkgname}/node_modules" \
         | xargs -0 -r sed -i '1{/^#!/d}'
-    find "${pkgdir}/usr/lib/${pkgname}/node_modules" -type f -perm /111 -exec chmod 644 {} +
+    # Keep +x on ELF files: Paseo spawns the esbuild binary to build plugins.
+    find "${pkgdir}/usr/lib/${pkgname}/node_modules" -type f -perm /111 -exec sh -c \
+        'for f; do [ "$(head -c4 "$f")" = "$(printf "\177ELF")" ] || chmod 644 "$f"; done' sh {} +
+    # Paseo runs the user's own claude from PATH, never the SDK's bundled binary.
+    rm -rf "${pkgdir}/usr/lib/${pkgname}/node_modules/@anthropic-ai/"claude-agent-sdk-*-*
 
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/paseo" <<'WRAPPER'
 #!/bin/sh
