@@ -3,7 +3,7 @@
 # Contributor: 37h4n (aarch64 support added by Ethan Reece <aur at ethanreece dot com>)
 # Contributor: sh!zeeg (shizeeque@gmail.com) support for non-avx2 CPUs, shell completions.
 pkgname=bun-bin
-pkgver=1.4.5
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="All-in-one JavaScript runtime built for speed, with bundler, transpiler, test runner, and package manager. Includes bunx, shell completions and support for baseline CPUs"
 arch=('x86_64' 'aarch64')
@@ -13,14 +13,16 @@ depends=('glibc')
 provides=('bun')
 conflicts=('bun')
 options=('!debug')
-sha256sums_x86_64=('94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb'
-                   'dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463'
+source=("LICENSE-${pkgver}.md::https://raw.githubusercontent.com/oven-sh/bun/9749a871ac9f4fec0bc51eea60116890314e5e37/LICENSE.md")
+sha256sums=('16f24303cf09bbea532339982d76693e126fc8baa86238279419fa86926eb1ff')
+sha256sums_x86_64=('a88270d43012c3dd0bf41f1977af753851c383b179c889ae1dba822c43533b8e'
+                   '95e57eecbe15d4570b0353bad0e9eee33656c8a4e533aee867781adbe2da701d'
                    '9b296bcc20090b5ea079dc1bca15913a32246121169bcf54cbdb7384d6f5b32b')
-sha256sums_aarch64=('18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84'
+sha256sums_aarch64=('24f0230bcb70747cf48920197a22ba4e057d67636381a3a764b6a77f7062f159'
                     '9b296bcc20090b5ea079dc1bca15913a32246121169bcf54cbdb7384d6f5b32b')
 source_x86_64=(
-"bun-x64.zip::https://github.com/oven-sh/bun/releases/download/bun-v${pkgver}/bun-linux-x64.zip"
-"bun-x64-baseline.zip::https://github.com/oven-sh/bun/releases/download/bun-v${pkgver}/bun-linux-x64-baseline.zip"
+"bun-x64-${pkgver}.zip::https://github.com/oven-sh/bun/releases/download/bun-v${pkgver}/bun-linux-x64.zip"
+"bun-x64-baseline-${pkgver}.zip::https://github.com/oven-sh/bun/releases/download/bun-v${pkgver}/bun-linux-x64-baseline.zip"
 "LICENSE"
 )
 source_aarch64=(
@@ -59,6 +61,7 @@ package() {
 	ln -s bun "${pkgdir}/usr/bin/bunx"
 
 	install -Dm644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+	install -Dm644 "${srcdir}/LICENSE-${pkgver}.md" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE.md"
 
 	install -Dm644 completions/bun.zsh "${pkgdir}/usr/share/zsh/site-functions/_bun"
 	install -Dm644 completions/bun.bash "${pkgdir}/usr/share/bash-completion/completions/bun"
