@@ -1,6 +1,6 @@
 pkgbase = meridian
 	pkgdesc = Local Anthropic API powered by your Claude Max or Antigravity subscription
-	pkgver = 1.100.0
+	pkgver = 1.101.0
 	pkgrel = 1
 	url = https://github.com/rynfar/meridian
 	install = meridian.install
@@ -15,9 +15,9 @@ pkgbase = meridian
 	conflicts = claude-max-proxy
 	options = !strip
 	options = !debug
-	source = meridian-1.100.0-974559a6cd107abe516539b781f06ff3663e0c66.tar.gz::https://github.com/rynfar/meridian/archive/974559a6cd107abe516539b781f06ff3663e0c66.tar.gz
+	source = meridian-1.101.0-f2e23cc7470ea2ea6bee24aa0896bcc3411941f7.tar.gz::https://github.com/rynfar/meridian/archive/f2e23cc7470ea2ea6bee24aa0896bcc3411941f7.tar.gz
 	source = meridian.service
-	sha256sums = 0ea52d80ccf3c83d03299ce0b6b33ea7b19f7bd5cfae2300662f22838a293ca7
+	sha256sums = f41b800012e66060b578f7b880a6b74082d8eb75d634e7c7a7aa81bb5c35c6a4
 	sha256sums = 214cb5117909c4c67be2e6f2a8031856a7bb05814093d0d39486027e11873b75
 
 pkgname = meridian
