@@ -4,7 +4,7 @@ pkgname=paseo-cli-bun
 _pkgname=cli
 _npmscope=@getpaseo
 pkgver=0.22.4
-pkgrel=1
+pkgrel=2
 pkgdesc='Command-line interface for controlling Paseo AI coding agents, using Bun runtime'
 arch=('x86_64' 'aarch64')
 url='https://github.com/getpaseo/paseo/tree/main/packages/cli'
@@ -24,7 +24,7 @@ options=('!strip' '!debug')
 package() {
     npm install \
         --omit=dev \
-        --include=optional \
+        --omit=optional \
         --no-audit \
         --no-fund \
         --cache "${srcdir}/npm-cache" \
@@ -35,6 +35,7 @@ package() {
         "${pkgdir}/usr/lib/${pkgname}/package-lock.json"
     grep -rlZ '^#!.*node' "${pkgdir}/usr/lib/${pkgname}/node_modules" \
         | xargs -0 -r sed -i '1{/^#!/d}'
+    find "${pkgdir}/usr/lib/${pkgname}/node_modules" -type f -perm /111 -exec chmod 644 {} +
 
     install -Dm755 /dev/stdin "${pkgdir}/usr/bin/paseo" <<'WRAPPER'
 #!/bin/sh
