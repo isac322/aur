@@ -598,11 +598,19 @@ def desktop_icon_exists(value):
         candidates.add(f"/usr/share/icons/{value}{extension}")
     if any(exists(candidate) for candidate in candidates):
         return True
-    return any(
+    if any(
         path.startswith("/usr/share/icons/")
         and os.path.splitext(posixpath.basename(path))[0] == value
         and exists(path)
         for path in owned
+    ):
+        return True
+    # A standard icon can come from the theme of an installed dependency.
+    names = {value + extension for extension in (".png", ".svg", ".xpm")}
+    return any(
+        os.path.exists(os.path.join(directory, name))
+        for directory, _, files in os.walk(rooted("/usr/share/icons"))
+        for name in names.intersection(files)
     )
 
 

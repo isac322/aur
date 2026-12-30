@@ -310,6 +310,19 @@ class VerifyPackageGateTest(unittest.TestCase):
             result = self._run_gate(root, owned)
             self._assert_pass(result)
 
+    def test_desktop_icon_of_an_installed_dependency(self) -> None:
+        desktop = "/usr/share/applications/themed.desktop"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._write(root, "/usr/bin/themed", "#!/bin/sh\nexit 0\n", 0o755)
+            self._write(root, desktop, "[Desktop Entry]\nExec=themed\nIcon=audio-input-microphone\n")
+            owned = ["/usr/bin/themed", desktop]
+            self._assert_failure(self._run_gate(root, owned), "desktop-icon")
+            self._write(root, "/usr/share/icons/breeze/devices/22/audio-input-microphone-off.svg", "<svg/>")
+            self._assert_failure(self._run_gate(root, owned), "desktop-icon")
+            self._write(root, "/usr/share/icons/breeze/devices/22/audio-input-microphone.svg", "<svg/>")
+            self._assert_pass(self._run_gate(root, owned))
+
     def test_elf_arch_non_executable_elf_and_linkage_failures(self) -> None:
         cases = (
             ("wrong-arch", 0o755, "elf-arch"),
